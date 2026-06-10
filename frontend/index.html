@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vibe — Home</title>
+  <meta name="description" content="Vibe is your real-time social feed. Share what's happening, follow people you love, and join the conversation.">
+  <meta name="theme-color" content="#000000">
+  <link rel="stylesheet" href="css/common.css?v=4">
+  <link rel="stylesheet" href="css/feed.css?v=4">
+</head>
+<body>
+
+  <div class="app-layout">
+
+    <!-- ═══════════════════════════════
+         LEFT SIDEBAR (rendered by JS)
+    ════════════════════════════════════ -->
+    <aside class="left-sidebar" id="leftSidebar">
+      <!-- Rendered by api.js renderSidebar() -->
+    </aside>
+
+    <!-- ═══════════════════════════════
+         CENTER FEED
+    ════════════════════════════════════ -->
+    <main class="center-feed">
+
+      <!-- Sticky Header -->
+      <div class="feed-page-header">
+        <h2>Home</h2>
+      </div>
+
+      <!-- Feed Tabs -->
+      <div class="feed-header-tabs">
+        <div class="feed-tab active" id="tabForYou" onclick="switchTab('forYou')">For you</div>
+        <div class="feed-tab" id="tabFollowing" onclick="switchTab('following')">Following</div>
+      </div>
+
+      <!-- Create Post (visible if logged in, injected by JS) -->
+      <div id="createPostSection"></div>
+
+      <!-- Feed Loading State -->
+      <div id="feedLoading" class="loading-container">
+        <div class="spinner spinner-lg"></div>
+        <span>Loading your feed…</span>
+      </div>
+
+      <!-- Posts Feed -->
+      <div id="feedPosts" style="display:none;"></div>
+
+      <!-- Empty State -->
+      <div id="feedEmpty" class="empty-state" style="display:none;">
+        <svg class="empty-state-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+        <h3 class="empty-state-title">Nothing here yet</h3>
+        <p class="empty-state-text">Be the first to share something with the community!</p>
+      </div>
+
+      <!-- Load More -->
+      <div id="loadMoreWrapper" class="load-more-wrapper" style="display:none;">
+        <button class="load-more-btn" id="loadMoreBtn" onclick="loadMorePosts()">
+          Show more posts
+        </button>
+      </div>
+
+    </main>
+
+    <!-- ═══════════════════════════════
+         RIGHT SIDEBAR
+    ════════════════════════════════════ -->
+    <aside class="right-sidebar" id="rightSidebar">
+      <!-- Rendered by api.js renderRightSidebar() -->
+    </aside>
+
+  </div>
+
+  <!-- Mobile FAB -->
+  <button class="fab" id="mobileFab" onclick="scrollToCreatePost()" style="display:none;">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+    </svg>
+  </button>
+
+  <script src="js/api.js?v=4"></script>
+  <script src="js/feed.js?v=4"></script>
+</body>
+</html>

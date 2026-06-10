@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vibe — Profile</title>
+  <meta name="theme-color" content="#000000">
+  <link rel="stylesheet" href="css/common.css?v=4">
+  <link rel="stylesheet" href="css/feed.css?v=4">
+  <link rel="stylesheet" href="css/profile.css?v=4">
+</head>
+<body>
+  <!-- Navbar is rendered by JS -->
+
+  <main class="main-content">
+    <div class="container-wide">
+
+      <!-- Loading State -->
+      <div id="profileLoading" class="loading-container">
+        <div class="spinner spinner-lg"></div>
+        <span>Loading profile…</span>
+      </div>
+
+      <!-- Profile Content (populated by JS) -->
+      <div id="profileContent" style="display:none;"></div>
+
+    </div>
+  </main>
+
+  <!-- Edit Profile Modal -->
+  <div class="modal-overlay" id="editProfileModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title">Edit Profile</h2>
+        <button class="modal-close" onclick="closeEditModal()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form class="edit-profile-form" id="editProfileForm" onsubmit="handleEditProfile(event)">
+          <div class="edit-profile-avatar-section">
+            <div id="editAvatarPreview" class="profile-avatar" style="width:80px;height:80px;font-size:28px;margin-bottom:8px;"></div>
+            <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+              Change Avatar
+              <input type="file" id="avatarUpload" accept="image/jpeg,image/png,image/gif,image/webp" style="display:none" onchange="handleAvatarUpload(event)">
+            </label>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Bio</label>
+            <textarea
+              class="form-input"
+              id="editBio"
+              placeholder="Tell people about yourself…"
+              maxlength="200"
+              rows="4"
+              oninput="updateBioCount()"
+            ></textarea>
+            <span class="bio-char-count" id="bioCharCount">0 / 200</span>
+          </div>
+          <div class="modal-footer" style="margin-top: 8px;">
+            <button type="button" class="btn btn-ghost" onclick="closeEditModal()">Cancel</button>
+            <button type="submit" class="btn btn-primary" id="editSubmitBtn">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Followers/Following Modal -->
+  <div class="modal-overlay" id="userListModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="userListTitle">Followers</h2>
+        <button class="modal-close" onclick="closeUserListModal()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div id="userListContent"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js?v=4"></script>
+  <script src="js/profile.js?v=4"></script>
+</body>
+</html>

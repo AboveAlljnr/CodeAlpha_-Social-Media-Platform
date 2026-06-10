@@ -1,0 +1,9 @@
+{
+  "name": "codealpha-social-media",
+  "private": true,
+  "scripts": {
+    "install": "cd backend && npm install",
+    "start": "cd backend && npm start",
+    "seed": "cd backend && node seed.js"
+  }
+}

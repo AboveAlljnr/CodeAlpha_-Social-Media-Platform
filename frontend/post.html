@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vibe — Post</title>
+  <meta name="theme-color" content="#000000">
+  <link rel="stylesheet" href="css/common.css?v=4">
+  <link rel="stylesheet" href="css/feed.css?v=4">
+</head>
+<body>
+
+  <div class="app-layout">
+
+    <aside class="left-sidebar" id="leftSidebar"></aside>
+
+    <main class="center-feed">
+
+      <div class="feed-page-header">
+        <button class="back-btn" onclick="history.back()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+          </svg>
+        </button>
+        <h2>Post</h2>
+      </div>
+
+      <div id="postLoading" class="loading-container">
+        <div class="spinner spinner-lg"></div>
+        <span>Loading post…</span>
+      </div>
+
+      <div id="postContent" style="display:none;"></div>
+
+      <div id="postError" class="empty-state" style="display:none;">
+        <svg class="empty-state-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/>
+        </svg>
+        <h3 class="empty-state-title">Post not found</h3>
+        <p class="empty-state-text">This post doesn't exist or has been deleted.</p>
+        <a href="/frontend/index.html" class="btn btn-primary">Back to Feed</a>
+      </div>
+
+    </main>
+
+    <aside class="right-sidebar" id="rightSidebar"></aside>
+
+  </div>
+
+  <script src="js/api.js?v=4"></script>
+  <script src="js/post.js?v=4"></script>
+</body>
+</html>
